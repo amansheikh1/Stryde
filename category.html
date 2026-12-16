@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRYDE | Premium Leather Shoes</title>
+  <meta name="description"
+    content="STRYDE – Luxury leather shoes crafted for the modern gentleman. Explore our exclusive collection of loafers, chelsea boots, and premium boots." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="favicon.jpg" />
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════
+       TOP ANNOUNCEMENT HEADER
+  ═══════════════════════════════════════════ -->
+  <div class="top-header">✦ Free Shipping on Orders Over Rs. 5,000 &nbsp;|&nbsp; New Arrivals Now Live ✦</div>
+
+
+  <!-- ═══════════════════════════════════════════
+       ANIMATED BACKGROUND
+  ═══════════════════════════════════════════ -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+
+      <!-- LOGO -->
+      <a href="index.html" class="nav-logo" aria-label="STRYDE Home">
+        <div class="logo-fallback" style="display:flex">
+          <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="90" height="45">
+            <path d="M2 18 C6 10, 14 6, 22 8 C30 10, 38 14, 46 10" stroke="#fff" stroke-width="2.5"
+              stroke-linecap="round" />
+            <ellipse cx="8" cy="19" rx="7" ry="4" fill="#fff" opacity="0.18" />
+            <path d="M6 16 L10 12 L20 10 L30 12 L38 10 L44 12" stroke="#fff" stroke-width="1.5" stroke-linecap="round"
+              fill="none" />
+          </svg>
+          <span class="logo-text-fallback">STRYDE</span>
+        </div>
+      </a>
+
+      <!-- NAV LINKS -->
+      <nav class="nav-links" id="navLinks" aria-label="Product categories">
+        <a href="category.html?cat=Loafers" class="nav-link" data-text="Loafers">Loafers</a>
+        <a href="category.html?cat=Boots" class="nav-link" data-text="Boots">Boots</a>
+        <a href="category.html?cat=Chelsea" class="nav-link" data-text="Chelsea">Chelsea</a>
+        <a href="category.html?cat=Oxfords" class="nav-link" data-text="Oxfords">Oxfords</a>
+        <a href="category.html?cat=Monk Strap" class="nav-link" data-text="Monk Strap">Monk Strap</a>
+      </nav>
+
+      <!-- ICONS -->
+      <div class="nav-icons">
+        <button class="nav-icon-btn" id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="22" y2="22" />
+          </svg>
+        </button>
+        <button class="nav-icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        </button>
+        <button class="nav-icon-btn" id="inventoryBtn" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </button>
+        <button class="nav-icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-panel" id="searchPanel">
+      <div class="search-inner">
+        <input type="text" placeholder="Search leather shoes…" class="search-input" id="searchInput" />
+        <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SLIDER
+  ═══════════════════════════════════════════ -->
+  <main>
+    <section class="product-section" style="padding-top: 120px; min-height: 80vh;">
+      <div class="section-header">
+        <p class="section-eyebrow" id="catEyebrow">Explore Our Range</p>
+        <h2 class="section-title" id="catTitle">Category <span class="gold-text">Collection</span></h2>
+        <p class="section-desc" id="catDesc">Discover premium shoes.</p>
+        <div class="title-line"><span></span></div>
+      </div>
+      <div class="products-grid" id="categoryGrid">
+        <!-- JS will populate products here -->
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-body">
+        <div class="modal-img-side">
+          <img src="" alt="" class="modal-img" id="modalImg" />
+        </div>
+        <div class="modal-info-side">
+          <span class="modal-tag">Premium Leather</span>
+          <h2 class="modal-title" id="modalTitle">Product Name</h2>
+          <div class="modal-stars">★★★★★ <span>(48 reviews)</span></div>
+          <div class="modal-pricing">
+            <span class="price-old" id="modalOldPrice"></span>
+            <span class="price-new" id="modalNewPrice"></span>
+          </div>
+          <p class="modal-desc">Handcrafted from full-grain Italian leather. Features cushioned insole, rubber outsole,
+            and burnished toe detail. Available in sizes 7–13.</p>
+          <div class="modal-sizes">
+            <p>Select Size</p>
+            <div class="size-grid">
+              <button class="size-btn" data-size="7">7</button>
+              <button class="size-btn" data-size="8">8</button>
+              <button class="size-btn active" data-size="9">9</button>
+              <button class="size-btn" data-size="10">10</button>
+              <button class="size-btn" data-size="11">11</button>
+              <button class="size-btn" data-size="12">12</button>
+            </div>
+          </div>
+          <button class="btn-add-full" id="modalAddCart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CART DRAWER
+  ═══════════════════════════════════════════ -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-drawer-close" id="cartDrawerClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">Rs. 0 PKR</span>
+      </div>
+      <button class="btn-checkout" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="70" height="35">
+            <path d="M2 18 C6 10, 14 6, 22 8 C30 10, 38 14, 46 10" stroke="#fff" stroke-width="2.5"
+              stroke-linecap="round" />
+            <ellipse cx="8" cy="19" rx="7" ry="4" fill="#fff" opacity="0.2" />
+            <path d="M6 16 L10 12 L20 10 L30 12 L38 10 L44 12" stroke="#fff" stroke-width="1.5" stroke-linecap="round"
+              fill="none" />
+          </svg>
+          <span class="footer-brand-name">STRYDE</span>
+        </div>
+        <p class="footer-tagline">Where every step is a statement.<br />Crafted for those who demand excellence.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.19-.77 1.28-5.43 1.28-5.43s-.33-.65-.33-1.61c0-1.51.88-2.64 1.97-2.64.93 0 1.38.7 1.38 1.54 0 .94-.6 2.34-.91 3.64-.26 1.09.54 1.97 1.61 1.97 1.93 0 3.42-2.04 3.42-4.97 0-2.6-1.87-4.42-4.54-4.42-3.09 0-4.91 2.32-4.91 4.72 0 .93.36 1.93.81 2.48a.32.32 0 0 1 .07.31c-.08.34-.27 1.09-.31 1.24-.05.2-.17.24-.38.15-1.41-.66-2.29-2.72-2.29-4.38 0-3.56 2.59-6.84 7.47-6.84 3.92 0 6.97 2.8 6.97 6.53 0 3.9-2.46 7.04-5.87 7.04-1.15 0-2.23-.6-2.6-1.3l-.71 2.64c-.26.98-.95 2.21-1.41 2.95.71.22 1.46.34 2.24.34 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="category.html?cat=Loafers">Loafers</a></li>
+          <li><a href="category.html?cat=Boots">Boots</a></li>
+          <li><a href="category.html?cat=Chelsea">Chelsea Boots</a></li>
+          <li><a href="category.html?cat=Oxfords">Oxfords</a></li>
+          <li><a href="category.html?cat=Monk Strap">Monk Strap</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Policies</h4>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Exchange</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Warranty Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <ul class="footer-links contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.11 6.11l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            <span>+92 300 1234567</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>hello@stryde.com</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Dolmen Mall, Clifton, Karachi, Pakistan</span>
+          </li>
+        </ul>
+        <div class="newsletter">
+          <p class="newsletter-label">Stay in the loop</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Your email address" class="newsletter-input" required />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">→</button>
+          </form>
+        </div>
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 STRYDE. All rights reserved. Crafted with passion.</p>
+      <div class="footer-payments">
+        <span class="payment-tag">Visa</span>
+        <span class="payment-tag">Mastercard</span>
+        <span class="payment-tag">Amex</span>
+        <span class="payment-tag">PayPal</span>
+        <span class="payment-tag">Apple Pay</span>
+      </div>
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('cat');
+      const q = params.get('q');
+
+      if (!cat && !q) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (cat) {
+        document.title = `STRYDE | ${cat}`;
+        document.getElementById('catTitle').innerHTML = `${cat} <span class="gold-text">Collection</span>`;
+        document.getElementById('catEyebrow').textContent = `Explore ${cat}`;
+      } else if (q) {
+        document.title = `STRYDE | Search`;
+        document.getElementById('catTitle').innerHTML = `Search <span class="gold-text">Results</span>`;
+        document.getElementById('catEyebrow').textContent = `Results for "${q}"`;
+      }
+
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = '';
+
+      let found = false;
+      for (const id in PRODUCTS) {
+        const p = PRODUCTS[id];
+        let matches = false;
+
+        if (cat) {
+          matches = p.category.toLowerCase() === cat.toLowerCase();
+        } else if (q) {
+          const query = q.toLowerCase();
+          matches = p.name.toLowerCase().includes(query) ||
+            p.category.toLowerCase().includes(query) ||
+            p.desc.toLowerCase().includes(query) ||
+            p.features.some(f => f.toLowerCase().includes(query));
+        }
+
+        if (matches) {
+          found = true;
+          const stars = '★'.repeat(Math.floor(p.stars)) + '☆'.repeat(5 - Math.floor(p.stars));
+          const badge = p.badge ? `<span class="badge badge-${p.badge}">${p.badge}</span>` : '';
+
+          grid.innerHTML += `
+            <article class="product-card" data-id="${id}">
+              <div class="card-img-wrap">
+                <img src="${p.imgs[0]}" alt="${p.name}" class="card-img" loading="lazy" />
+                <div class="card-overlay">
+                  <button class="quick-view-btn" data-id="${id}">Quick View</button>
+                </div>
+                ${badge}
+              </div>
+              <div class="card-info">
+                <h3 class="card-name">${p.name}</h3>
+                <div class="card-pricing">
+                  ${p.priceOld ? `<span class="price-old">Rs. ${p.priceOld} PKR</span>` : ''}
+                  <span class="price-new">Rs. ${p.priceNew} PKR</span>
+                </div>
+                <div class="card-footer">
+                  <div class="stars">${stars}</div>
+                  <button class="add-cart-btn" data-id="${id}" aria-label="Add to cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                      <line x1="3" y1="6" x2="21" y2="6" />
+                      <path d="M16 10a4 4 0 01-8 0" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+      }
+
+      if (!found) {
+        const msg = cat ? `No products found for this category.` : `No products found matching "${q}".`;
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 1.1rem; padding: 4rem 0;">${msg}</p>`;
+      }
+
+      // Re-initialize quick view and cart buttons for dynamic content
+      if (typeof window.initQuickView === 'function') window.initQuickView();
+
+      document.querySelectorAll('.add-cart-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          Cart.addItem(btn.dataset.id);
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

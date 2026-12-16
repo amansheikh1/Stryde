@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRYDE | Product Detail</title>
+  <meta name="description" content="Explore this premium handcrafted leather shoe from STRYDE. Select your size and add to your cart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="favicon.jpg" />
+  <style>
+    /* ─── BRIDGE VARIABLES — Black & White Theme ─── */
+    :root {
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+      --text-primary:   #ffffff;
+      --text-secondary: #cccccc;
+      --text-muted:     #888888;
+      --gold-dim:       rgba(255,255,255,0.15);
+      --bg-primary:     #0f0f0f;
+    }
+
+    /* ─── PRODUCT PAGE EXCLUSIVE STYLES ─── */
+
+
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      display:flex; align-items:center; gap:.5rem;
+      font-family:var(--font-body); font-size:.8rem; font-weight:500;
+      color:var(--text-muted); letter-spacing:.04em; text-transform:uppercase;
+      padding:2rem 0 1rem;
+    }
+    .breadcrumb a { color:var(--text-muted); text-decoration:none; transition:color .25s; }
+    .breadcrumb a:hover { color:var(--gold); }
+    .breadcrumb span { color:var(--gold); }
+    .breadcrumb-sep { opacity:.4; }
+
+    /* ── MAIN LAYOUT ── */
+    .pd-wrap {
+      max-width:1200px; margin:0 auto;
+      padding:0 clamp(1rem,4vw,3rem) 5rem;
+    }
+
+    .pd-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:clamp(2rem,5vw,5rem);
+      align-items:start;
+    }
+    @media(max-width:768px){ .pd-grid { grid-template-columns:1fr; } }
+
+    /* ── GALLERY SIDE ── */
+    .pd-gallery { position:sticky; top:90px; }
+
+    .pd-main-img-wrap {
+      position:relative; border-radius:20px; overflow:hidden;
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      aspect-ratio:1/1;
+      box-shadow:0 20px 60px rgba(0,0,0,.7);
+      cursor:zoom-in;
+    }
+    .pd-main-img {
+      width:100%; height:100%;
+      object-fit:cover;
+      
+      transition:transform .6s cubic-bezier(.19,1,.22,1), opacity .4s ease, filter .4s ease;
+    }
+    .pd-main-img-wrap:hover .pd-main-img {  }
+    .pd-main-img.switching { opacity:0; transform:scale(1.04); }
+    .pd-main-img-wrap:hover .pd-main-img { transform:scale(1.05); }
+
+    /* badge overlay on hero image */
+    .pd-hero-badge {
+      position:absolute; top:1.2rem; left:1.2rem;
+      padding:.35rem .9rem; border-radius:50px;
+      font-size:.75rem; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .pd-hero-badge.sale { background:#ffffff; color:#000; }
+    .pd-hero-badge.new-in { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); }
+
+    /* zoom indicator */
+    .zoom-hint {
+      position:absolute; bottom:1rem; right:1rem;
+      background:rgba(0,0,0,.55); color:#fff;
+      font-size:.72rem; padding:.3rem .7rem; border-radius:50px;
+      backdrop-filter:blur(6px); letter-spacing:.05em;
+      opacity:0; transition:opacity .3s;
+      pointer-events:none;
+    }
+    .pd-main-img-wrap:hover .zoom-hint { opacity:1; }
+
+    /* Thumbnails */
+    .pd-thumbs {
+      display:flex; gap:.75rem; margin-top:1rem;
+      overflow-x:auto; padding-bottom:.25rem;
+      scrollbar-width:thin; scrollbar-color:var(--gold-dim) transparent;
+    }
+    .pd-thumb {
+      flex-shrink:0; width:72px; height:72px;
+      border-radius:10px; overflow:hidden;
+      border:2px solid transparent;
+      cursor:pointer; transition:border-color .25s, transform .25s;
+      background:var(--card-bg);
+    }
+    .pd-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .pd-thumb.active { border-color:var(--gold); }
+    .pd-thumb:hover { transform:scale(1.06); border-color:var(--gold-dim); }
+
+    /* ── INFO SIDE ── */
+    .pd-info { display:flex; flex-direction:column; gap:1.5rem; }
+
+    /* Category chip */
+    .pd-category {
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.3rem .9rem; border-radius:50px;
+      border:1px solid var(--gold-dim);
+      font-size:.72rem; font-weight:600; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--gold);
+      width:fit-content;
+    }
+    .pd-category svg { width:12px; height:12px; }
+
+    /* Name */
+    .pd-name {
+      font-family:var(--font-display);
+      font-size:clamp(1.8rem,4vw,2.8rem);
+      font-weight:700; line-height:1.15;
+      color:var(--text-primary);
+      margin:0;
+    }
+
+    /* Rating row */
+    .pd-rating {
+      display:flex; align-items:center; gap:.75rem;
+      font-family:var(--font-body);
+    }
+    .pd-stars { color:var(--gold); font-size:1.1rem; letter-spacing:.05em; }
+    .pd-review-count { font-size:.85rem; color:var(--text-muted); }
+    .pd-in-stock { font-size:.8rem; font-weight:600; color:#27ae60; letter-spacing:.05em; }
+
+    /* Price */
+    .pd-pricing {
+      display:flex; align-items:center; gap:1rem;
+    }
+    .pd-old-price {
+      font-family:var(--font-body); font-size:1.2rem;
+      color:var(--text-muted); text-decoration:line-through;
+    }
+    .pd-new-price {
+      font-family:var(--font-display); font-size:2rem; font-weight:700;
+      color:var(--white, #ffffff);
+    }
+    .pd-save-badge {
+      background:#ffffff;
+      color:#000; padding:.25rem .65rem; border-radius:50px;
+      font-size:.72rem; font-weight:700; letter-spacing:.06em;
+    }
+
+    /* Divider */
+    .pd-divider { height:1px; background:var(--card-border); opacity:.6; }
+
+    /* Description */
+    .pd-desc {
+      font-family:var(--font-body); font-size:.95rem;
+      line-height:1.8; color:var(--text-secondary);
+    }
+
+    /* Size picker */
+    .pd-size-label {
+      font-family:var(--font-body); font-size:.8rem;
+      font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--text-secondary); margin-bottom:.5rem;
+    }
+    .pd-size-label span { color:var(--gold); margin-left:.5rem; font-weight:700; }
+    .pd-sizes {
+      display:flex; flex-wrap:wrap; gap:.5rem;
+    }
+    .pd-size-btn {
+      width:50px; height:50px;
+      border-radius:10px;
+      border:1.5px solid var(--card-border);
+      background:var(--card-bg);
+      color:var(--text-primary);
+      font-family:var(--font-body); font-size:.9rem; font-weight:500;
+      cursor:pointer;
+      transition:all .2s ease;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .pd-size-btn:hover { border-color:rgba(255,255,255,.3); color:#fff; }
+    .pd-size-btn.active {
+      border-color:#fff;
+      background:#fff;
+      color:#000;
+      font-weight:700;
+      box-shadow:0 0 20px rgba(255,255,255,.2);
+    }
+    .pd-size-btn:disabled {
+      opacity:.3; cursor:not-allowed; text-decoration:line-through;
+    }
+
+    /* Color picker */
+    .pd-color-label {
+      font-family:var(--font-body); font-size:.8rem;
+      font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--text-secondary); margin-bottom:.5rem;
+    }
+    .pd-color-label span { color:var(--gold); margin-left:.5rem; font-weight:700; }
+    .pd-colors { display:flex; gap:.6rem; flex-wrap:wrap; }
+    .pd-color-swatch {
+      width:32px; height:32px; border-radius:50%;
+      border:2px solid transparent;
+      cursor:pointer; transition:transform .2s, border-color .2s;
+      position:relative;
+    }
+    .pd-color-swatch:hover { transform:scale(1.15); }
+    .pd-color-swatch.active { border-color:var(--gold); transform:scale(1.12); }
+    .pd-color-swatch.active::after {
+      content:''; position:absolute; inset:-4px;
+      border-radius:50%; border:1.5px solid var(--gold);
+    }
+
+    /* CTA buttons */
+    .pd-cta { display:flex; gap:1rem; flex-wrap:wrap; }
+    .pd-btn-cart {
+      flex:1; min-width:180px;
+      padding:1rem 1.5rem;
+      border-radius:12px;
+      background:#ffffff;
+      color:#000; font-family:var(--font-body);
+      font-size:.9rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:.6rem;
+      transition:all .3s cubic-bezier(.19,1,.22,1);
+      box-shadow:0 8px 24px rgba(255,255,255,.12);
+    }
+    .pd-btn-cart:hover {
+      transform:translateY(-3px);
+      box-shadow:0 14px 36px rgba(255,255,255,.2);
+      background:#e8e8e8;
+    }
+    .pd-btn-cart:active { transform:translateY(-1px); }
+    .pd-btn-cart svg { width:18px; height:18px; }
+
+    .pd-btn-wish {
+      width:52px; height:52px;
+      border-radius:12px;
+      background:var(--card-bg);
+      border:1.5px solid var(--card-border);
+      color:var(--text-secondary);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:all .3s ease;
+    }
+    .pd-btn-wish:hover { border-color:#fff; color:#fff; transform:translateY(-3px); }
+    .pd-btn-wish.wished { background:rgba(255,255,255,.1); border-color:#fff; color:#fff; }
+    .pd-btn-wish svg { width:20px; height:20px; }
+
+    /* Features */
+    .pd-features {
+      display:grid; grid-template-columns:1fr 1fr; gap:.75rem;
+    }
+    @media(max-width:480px){ .pd-features { grid-template-columns:1fr; } }
+    .pd-feature {
+      display:flex; align-items:center; gap:.7rem;
+      padding:.75rem; border-radius:10px;
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      font-family:var(--font-body); font-size:.82rem;
+      color:var(--text-secondary);
+      transition:border-color .25s;
+    }
+    .pd-feature:hover { border-color:rgba(255,255,255,.2); }
+    .pd-feature-icon {
+      width:32px; height:32px; flex-shrink:0;
+      border-radius:8px; background:rgba(255,255,255,.06);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .pd-feature-icon svg { width:16px; height:16px; stroke:#fff; }
+
+    /* ── DETAILS TABS ── */
+    .pd-tabs-wrap { margin-top:4rem; }
+    .pd-tabs-nav {
+      display:flex; gap:0;
+      border-bottom:1px solid var(--card-border);
+      margin-bottom:2rem; overflow-x:auto;
+    }
+    .pd-tab-btn {
+      padding:.8rem 1.5rem;
+      font-family:var(--font-body); font-size:.85rem;
+      font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--text-muted); background:none; border:none;
+      cursor:pointer; white-space:nowrap;
+      border-bottom:2px solid transparent;
+      transition:color .25s, border-color .25s;
+      margin-bottom:-1px;
+    }
+    .pd-tab-btn:hover { color:var(--text-primary); }
+    .pd-tab-btn.active { color:#fff; border-bottom-color:#fff; }
+
+    .pd-tab-panel { display:none; }
+    .pd-tab-panel.active { display:block; animation:tabFade .35s ease; }
+    @keyframes tabFade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Details table */
+    .pd-details-table { width:100%; border-collapse:collapse; }
+    .pd-details-table tr { border-bottom:1px solid var(--card-border); }
+    .pd-details-table tr:last-child { border-bottom:none; }
+    .pd-details-table td {
+      padding:.9rem .5rem;
+      font-family:var(--font-body); font-size:.9rem;
+    }
+    .pd-details-table td:first-child {
+      font-weight:600; color:var(--text-muted); letter-spacing:.06em;
+      text-transform:uppercase; font-size:.8rem; width:40%;
+    }
+    .pd-details-table td:last-child { color:var(--text-secondary); }
+
+    /* Reviews */
+    .pd-review-card {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:14px; padding:1.5rem; margin-bottom:1rem;
+      transition:border-color .25s;
+    }
+    .pd-review-card:hover { border-color:rgba(255,255,255,.18); }
+    .pd-review-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.6rem; }
+    .pd-review-author { font-family:var(--font-body); font-weight:600; color:var(--text-primary); font-size:.9rem; }
+    .pd-review-date { font-size:.78rem; color:var(--text-muted); }
+    .pd-review-stars { color:#ccc; font-size:.95rem; margin-bottom:.5rem; }
+    .pd-review-text { font-family:var(--font-body); font-size:.88rem; color:var(--text-secondary); line-height:1.7; }
+
+    /* ── RELATED PRODUCTS ── */
+    .related-section { margin-top:6rem; padding-top:4rem; border-top:1px solid var(--card-border); }
+    .related-title {
+      font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.2rem);
+      font-weight:700; margin-bottom:2rem;
+      color:var(--text-primary);
+    }
+    .related-title span { color:var(--gold); }
+    .related-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:1.5rem;
+    }
+
+    /* ── NOT FOUND STATE ── */
+    .pd-not-found {
+      min-height:60vh; display:flex; align-items:center; justify-content:center;
+      flex-direction:column; text-align:center; gap:1rem;
+    }
+    .pd-not-found h2 { font-family:var(--font-display); font-size:2rem; color:var(--text-primary); }
+    .pd-not-found p { color:var(--text-muted); }
+    .pd-not-found a {
+      display:inline-block; margin-top:1rem; padding:.8rem 2rem;
+      border-radius:10px; background:#fff; color:#000;
+      font-weight:700; text-decoration:none; letter-spacing:.06em;
+      transition:transform .25s;
+    }
+    .pd-not-found a:hover { transform:translateY(-2px); }
+
+    /* ── ZOOM LIGHTBOX ── */
+    .zoom-backdrop {
+      position:fixed; inset:0; z-index:10000;
+      background:rgba(0,0,0,.92);
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+      transition:opacity .3s ease;
+      cursor:zoom-out;
+    }
+    .zoom-backdrop.open { opacity:1; pointer-events:all; }
+    .zoom-backdrop img {
+      max-width:90vw; max-height:90vh;
+      object-fit:contain; border-radius:8px;
+      transform:scale(.9); transition:transform .35s cubic-bezier(.19,1,.22,1);
+    }
+    .zoom-backdrop.open img { transform:scale(1); }
+    .zoom-close {
+      position:absolute; top:1rem; right:1.5rem;
+      background:rgba(255,255,255,.1); border:none; color:#fff;
+      width:40px; height:40px; border-radius:50%;
+      font-size:1.2rem; cursor:pointer; display:flex;
+      align-items:center; justify-content:center;
+      transition:background .25s;
+    }
+    .zoom-close:hover { background:rgba(255,255,255,.25); }
+
+    /* ── STICKY MOBILE CTA ── */
+    .mobile-cta-bar {
+      display:none;
+      position:fixed; bottom:0; left:0; right:0; z-index:500;
+      background:var(--bg-primary);
+      border-top:1px solid var(--card-border);
+      padding:.9rem 1.5rem;
+      gap:.75rem;
+    }
+    @media(max-width:768px){ .mobile-cta-bar { display:flex; } }
+    .mobile-cta-bar .pd-btn-cart { font-size:.8rem; }
+
+    /* ── SHARE BUTTON ── */
+    .pd-share-btn {
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.45rem .9rem; border-radius:50px;
+      border:1px solid var(--card-border); background:var(--card-bg);
+      color:var(--text-muted); font-size:.8rem; font-weight:500;
+      cursor:pointer; transition:all .25s;
+    }
+    .pd-share-btn:hover { border-color:rgba(255,255,255,.25); color:#fff; }
+    .pd-share-btn svg { width:14px; height:14px; }
+
+    /* ── BACK BUTTON ── */
+    .pd-back-btn {
+      display:inline-flex; align-items:center; gap:.4rem;
+      color:var(--text-muted); font-family:var(--font-body);
+      font-size:.85rem; font-weight:500; text-decoration:none;
+      padding:.4rem 0; transition:color .25s;
+    }
+    .pd-back-btn:hover { color:var(--gold); }
+    .pd-back-btn svg { width:16px; height:16px; transition:transform .25s; }
+    .pd-back-btn:hover svg { transform:translateX(-3px); }
+
+    /* ── TRUST BADGES ── */
+    .trust-row {
+      display:flex; gap:1rem; flex-wrap:wrap; margin-top:.5rem;
+    }
+    .trust-badge {
+      display:flex; align-items:center; gap:.4rem;
+      font-size:.78rem; color:var(--text-muted); font-family:var(--font-body);
+    }
+    .trust-badge svg { width:14px; height:14px; stroke:#ccc; }
+  </style>
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════
+       TOP ANNOUNCEMENT HEADER
+  ═══════════════════════════════════════════ -->
+  <div class="top-header">✦ Free Shipping on Orders Over Rs. 5,000 &nbsp;|&nbsp; New Arrivals Now Live ✦</div>
+
+
+  <!-- ANIMATED BACKGROUND -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo" aria-label="STRYDE Home">
+        <div class="logo-fallback" style="display:flex">
+          <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="90" height="45">
+            <path d="M2 18 C6 10, 14 6, 22 8 C30 10, 38 14, 46 10" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="8" cy="19" rx="7" ry="4" fill="#111" opacity="0.12"/>
+            <path d="M6 16 L10 12 L20 10 L30 12 L38 10 L44 12" stroke="#111" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="logo-text-fallback">STRYDE</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Product categories">
+        <a href="category.html?cat=Loafers" class="nav-link" data-text="Loafers">Loafers</a>
+        <a href="category.html?cat=Boots" class="nav-link" data-text="Boots">Boots</a>
+        <a href="category.html?cat=Chelsea" class="nav-link" data-text="Chelsea">Chelsea</a>
+        <a href="category.html?cat=Oxfords" class="nav-link" data-text="Oxfords">Oxfords</a>
+        <a href="category.html?cat=Monk Strap" class="nav-link" data-text="Monk Strap">Monk Strap</a>
+      </nav>
+      <!-- SEARCH BAR -->
+    <div class="search-panel" id="searchPanel">
+      <div class="search-inner">
+        <input type="text" placeholder="Search leather shoes..." class="search-input" id="searchInput" />
+        <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+      </div>
+    </div>
+  </nav>
+
+      <div class="nav-icons">
+                <button class="nav-icon-btn" id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="22" y2="22" />
+          </svg>
+        </button>
+<button class="nav-icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CART DRAWER -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-drawer-close" id="cartDrawerClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">Rs. 0 PKR</span>
+      </div>
+      <button class="btn-checkout" id="proceedToCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ZOOM LIGHTBOX -->
+  <div class="zoom-backdrop" id="zoomBackdrop">
+    <button class="zoom-close" id="zoomClose" aria-label="Close zoom">✕</button>
+    <img id="zoomImg" src="" alt="" />
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="pd-wrap" id="pdWrap">
+      <!-- Rendered by JS -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="70" height="35">
+            <path d="M2 18 C6 10, 14 6, 22 8 C30 10, 38 14, 46 10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="8" cy="19" rx="7" ry="4" fill="#fff" opacity="0.2"/>
+            <path d="M6 16 L10 12 L20 10 L30 12 L38 10 L44 12" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="footer-brand-name">STRYDE</span>
+        </div>
+        <p class="footer-tagline">Where every step is a statement.<br/>Crafted for those who demand excellence.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.19-.77 1.28-5.43 1.28-5.43s-.33-.65-.33-1.61c0-1.51.88-2.64 1.97-2.64.93 0 1.38.7 1.38 1.54 0 .94-.6 2.34-.91 3.64-.26 1.09.54 1.97 1.61 1.97 1.93 0 3.42-2.04 3.42-4.97 0-2.6-1.87-4.42-4.54-4.42-3.09 0-4.91 2.32-4.91 4.72 0 .93.36 1.93.81 2.48a.32.32 0 0 1 .07.31c-.08.34-.27 1.09-.31 1.24-.05.2-.17.24-.38.15-1.41-.66-2.29-2.72-2.29-4.38 0-3.56 2.59-6.84 7.47-6.84 3.92 0 6.97 2.8 6.97 6.53 0 3.9-2.46 7.04-5.87 7.04-1.15 0-2.23-.6-2.6-1.3l-.71 2.64c-.26.98-.95 2.21-1.41 2.95.71.22 1.46.34 2.24.34 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="category.html?cat=Loafers">Loafers</a></li>
+          <li><a href="category.html?cat=Boots">Boots</a></li>
+          <li><a href="category.html?cat=Chelsea">Chelsea Boots</a></li>
+          <li><a href="category.html?cat=Oxfords">Oxfords</a></li>
+          <li><a href="category.html?cat=Monk Strap">Monk Strap</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Policies</h4>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Exchange</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Warranty Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <ul class="footer-links contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.11 6.11l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span>+92 300 1234567</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>hello@stryde.com</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Dolmen Mall, Clifton, Karachi, Pakistan</span>
+          </li>
+        </ul>
+        <div class="newsletter">
+          <p class="newsletter-label">Stay in the loop</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Your email address" class="newsletter-input" required />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">→</button>
+          </form>
+        </div>
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 STRYDE. All rights reserved. Crafted with passion.</p>
+      <div class="footer-payments">
+        <span class="payment-tag">Visa</span>
+        <span class="payment-tag">Mastercard</span>
+        <span class="payment-tag">Amex</span>
+        <span class="payment-tag">PayPal</span>
+        <span class="payment-tag">Apple Pay</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get('id') || 'L001';
+      const product = PRODUCTS[productId];
+
+      /* ─── RENDER NOT FOUND ─── */
+      function renderNotFound() {
+    document.title = 'STRYDE | Product Not Found';
+    $('#pdWrap').innerHTML = `
+      <div class="pd-not-found">
+        <h2>Product Not Found</h2>
+        <p>This product doesn't exist or may have been removed.</p>
+        <a href="index.html">← Back to Shop</a>
+      </div>`;
+  }
+
+  /* ─── RENDER PRODUCT ─── */
+  if (!product) {
+    renderNotFound();
+  } else {
+    document.title = `STRYDE | ${product.name}`;
+    document.querySelector('meta[name="description"]').content =
+      `${product.name} – ${product.desc.slice(0,120)}…`;
+
+    let selectedSize = null;
+    let selectedColor = product.colorSwatches[0].name;
+    let currentImgIdx = 0;
+
+    const savePct = product.priceOld
+      ? Math.round((1 - product.priceNew / product.priceOld) * 100) : 0;
+
+    const badgeHTML = product.badge === 'sale'
+      ? `<span class="pd-hero-badge sale">-${savePct}%</span>`
+      : product.badge === 'new' ? `<span class="pd-hero-badge new-in">New</span>` : '';
+
+    const starsHTML = '★'.repeat(product.stars) + '☆'.repeat(5 - product.stars);
+
+    const thumbsHTML = product.imgs.map((img, i) => `
+      <div class="pd-thumb ${i===0?'active':''}" data-idx="${i}">
+        <img src="${img.replace('w=800','w=150')}" alt="${product.name} view ${i+1}" loading="lazy"/>
+      </div>`).join('');
+
+    const swatchesHTML = product.colorSwatches.map(sw => `
+      <button class="pd-color-swatch ${sw.name===selectedColor?'active':''}"
+        style="background:${sw.hex}"
+        data-color="${sw.name}" title="${sw.name}" aria-label="${sw.name}">
+      </button>`).join('');
+
+    const sizes = [6,7,7.5,8,8.5,9,9.5,10,10.5,11,12,13];
+    const disabledSizes = [6,13]; // simulate out-of-stock
+    const sizesHTML = sizes.map(s => `
+      <button class="pd-size-btn ${disabledSizes.includes(s)?'disabled':''}"
+        data-size="${s}" ${disabledSizes.includes(s)?'disabled':''} aria-label="Size ${s}">
+        ${s}
+      </button>`).join('');
+
+    const featuresHTML = product.features.map(f => `
+      <div class="pd-feature">
+        <div class="pd-feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <span>${f}</span>
+      </div>`).join('');
+
+    const detailsRows = Object.entries(product.details).map(([k,v]) => `
+      <tr><td>${k}</td><td>${v}</td></tr>`).join('');
+
+    const reviewsHTML = product.reviews.map(r => `
+      <div class="pd-review-card">
+        <div class="pd-review-header">
+          <span class="pd-review-author">${r.author}</span>
+          <span class="pd-review-date">${r.date}</span>
+        </div>
+        <div class="pd-review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+        <p class="pd-review-text">${r.text}</p>
+      </div>`).join('');
+
+    /* Related products (same category, different id) */
+    const related = Object.values(PRODUCTS)
+      .filter(p => p.category === product.category && p.id !== product.id)
+      .slice(0,4);
+
+    const relatedHTML = related.length ? `
+      <div class="related-section">
+        <h2 class="related-title">You May Also <span>Like</span></h2>
+        <div class="related-grid">
+          ${related.map(p => `
+            <article class="product-card reveal" onclick="location.href='product.html?id=${p.id}'" style="cursor:pointer">
+              <div class="card-img-wrap">
+                <img src="${p.imgs[0].replace('w=800','w=600')}" alt="${p.name}" class="card-img" loading="lazy"/>
+                <div class="card-overlay">
+                  <button class="quick-view-btn" onclick="event.stopPropagation();location.href='product.html?id=${p.id}'">View Product</button>
+                </div>
+                ${p.badge==='sale' ? `<span class="badge badge-sale">-${Math.round((1-p.priceNew/p.priceOld)*100)}%</span>` : p.badge==='new' ? `<span class="badge badge-new">New</span>` : ''}
+              </div>
+              <div class="card-info">
+                <h3 class="card-name">${p.name}</h3>
+                <div class="card-pricing">
+                  ${p.priceOld ? `<span class="price-old">Rs. ${p.priceOld} PKR</span>` : ''}
+                  <span class="price-new">Rs. ${p.priceNew} PKR</span>
+                </div>
+                <div class="card-footer">
+                  <div class="stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</div>
+                </div>
+              </div>
+            </article>`).join('')}
+        </div>
+      </div>` : '';
+
+    $('#pdWrap').innerHTML = `
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="index.html#${product.category.toLowerCase()}">${product.category}</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>${product.name}</span>
+      </nav>
+
+      <!-- MAIN GRID -->
+      <div class="pd-grid">
+
+        <!-- GALLERY -->
+        <div class="pd-gallery">
+          <div class="pd-main-img-wrap" id="mainImgWrap">
+            <img id="pdMainImg" src="${product.imgs[0]}" alt="${product.name}" class="pd-main-img"/>
+            ${badgeHTML}
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <div class="pd-thumbs" id="pdThumbs">
+            ${thumbsHTML}
+          </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="pd-info">
+          <div class="pd-category">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            ${product.category}
+          </div>
+
+          <h1 class="pd-name">${product.name}</h1>
+
+          <div class="pd-rating">
+            <span class="pd-stars">${starsHTML}</span>
+            <span class="pd-review-count">${product.reviews.length} reviews</span>
+            <span class="pd-in-stock">● In Stock</span>
+          </div>
+
+          <div class="pd-pricing">
+            ${product.priceOld ? `<span class="pd-old-price">Rs. ${product.priceOld} PKR</span>` : ''}
+            <span class="pd-new-price">Rs. ${product.priceNew} PKR</span>
+            ${savePct > 0 ? `<span class="pd-save-badge">Save ${savePct}%</span>` : ''}
+          </div>
+
+          <div class="pd-divider"></div>
+
+          <p class="pd-desc">${product.desc}</p>
+
+          <!-- COLOR -->
+          <div>
+            <p class="pd-color-label">Color: <span id="selectedColorLabel">${selectedColor}</span></p>
+            <div class="pd-colors" id="pdColors">${swatchesHTML}</div>
+          </div>
+
+          <!-- SIZE -->
+          <div>
+            <p class="pd-size-label">Size (US): <span id="selectedSizeLabel">—</span></p>
+            <div class="pd-sizes" id="pdSizes">${sizesHTML}</div>
+          </div>
+
+          <!-- CTA -->
+          <div class="pd-cta">
+            <button class="pd-btn-cart" id="pdAddCart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 01-8 0"/>
+              </svg>
+              Add to Cart
+            </button>
+            <button class="pd-btn-wish" id="pdWish" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- TRUST BADGES -->
+          <div class="trust-row">
+            <div class="trust-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Free shipping over Rs. 5000 PKR
+            </div>
+            <div class="trust-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              30-day free returns
+            </div>
+            <div class="trust-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              2-year warranty
+            </div>
+          </div>
+
+          <!-- FEATURES -->
+          <div class="pd-features">${featuresHTML}</div>
+
+          <!-- SHARE -->
+          <div style="display:flex;align-items:center;gap:.5rem;">
+            <button class="pd-share-btn" id="pdShareBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="pd-tabs-wrap">
+        <div class="pd-tabs-nav" role="tablist">
+          <button class="pd-tab-btn active" data-tab="details" role="tab" aria-selected="true">Product Details</button>
+          <button class="pd-tab-btn" data-tab="reviews" role="tab" aria-selected="false">Reviews (${product.reviews.length})</button>
+          <button class="pd-tab-btn" data-tab="care" role="tab" aria-selected="false">Care Guide</button>
+        </div>
+        <div class="pd-tab-panel active" data-panel="details">
+          <table class="pd-details-table">
+            ${detailsRows}
+          </table>
+        </div>
+        <div class="pd-tab-panel" data-panel="reviews">
+          ${reviewsHTML}
+        </div>
+        <div class="pd-tab-panel" data-panel="care">
+          <p class="pd-desc" style="max-width:640px">
+            <strong>Care Instructions for ${product.category} Leather Shoes:</strong><br><br>
+            ${product.details.Care}.<br><br>
+            <strong>Daily care:</strong> Wipe with a clean, dry cloth after each wear to remove dust and moisture.
+            Use shoe trees to maintain shape when not in use.<br><br>
+            <strong>Weekly care:</strong> Apply a small amount of leather conditioner and buff with a soft cloth.
+            This keeps the leather supple and prevents cracking.<br><br>
+            <strong>Long-term storage:</strong> Store in the provided dust bag in a cool, dry location away from
+            direct sunlight. Avoid storing in plastic bags which can trap moisture.<br><br>
+            <strong>Professional care:</strong> We recommend professional resoling and reconditioning every 12–18 months
+            for heavy wear. STRYDE partners offer in-store care services at all our flagship locations.
+          </p>
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      ${relatedHTML}
+    `;
+
+    /* ── MOBILE STICKY CTA ── */
+    const mobileBar = document.createElement('div');
+    mobileBar.className = 'mobile-cta-bar';
+    mobileBar.innerHTML = `
+      <button class="pd-btn-cart" id="mobileAddCart" style="width:100%">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Add to Cart — Rs. ${product.priceNew} PKR
+      </button>`;
+    document.body.appendChild(mobileBar);
+
+    /* ── THUMBNAIL INTERACTION ── */
+    function switchImage(idx) {
+      const mainImg = $('#pdMainImg');
+      mainImg.classList.add('switching');
+      setTimeout(() => {
+        mainImg.src = product.imgs[idx];
+        mainImg.classList.remove('switching');
+        currentImgIdx = idx;
+      }, 300);
+      $$('.pd-thumb').forEach((t,i) => t.classList.toggle('active', i===idx));
+    }
+
+    $$('.pd-thumb').forEach((thumb, i) => {
+      thumb.addEventListener('click', () => switchImage(i));
+    });
+
+    /* ── SIZE INTERACTION ── */
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.pd-size-btn');
+      if (!btn || btn.disabled) return;
+      $$('.pd-size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedSize = btn.dataset.size;
+      $('#selectedSizeLabel').textContent = selectedSize;
+      
+      // Hide the "Please select a size first" toast if it's visible
+      $('#toast').classList.remove('show');
+    });
+
+    /* ── COLOR INTERACTION ── */
+    document.addEventListener('click', e => {
+      const swatch = e.target.closest('.pd-color-swatch');
+      if (!swatch) return;
+      $$('.pd-color-swatch').forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+      selectedColor = swatch.dataset.color;
+      $('#selectedColorLabel').textContent = selectedColor;
+    });
+
+    /* ── ADD TO CART ── */
+    function handleAddToCart() {
+      if (!selectedSize) {
+        showToast('⚠️ Please select a size first.');
+        /* Shake the size grid */
+        const sizesEl = $('#pdSizes');
+        sizesEl.style.transform = 'translateX(-6px)';
+        setTimeout(() => sizesEl.style.transform = 'translateX(6px)', 80);
+        setTimeout(() => sizesEl.style.transform = 'translateX(-4px)', 160);
+        setTimeout(() => sizesEl.style.transform = 'translateX(0)', 240);
+        return;
+      }
+      Cart.addItem(product.id, selectedSize);
+    }
+
+    document.getElementById('pdAddCart').addEventListener('click', handleAddToCart);
+    document.getElementById('mobileAddCart').addEventListener('click', handleAddToCart);
+
+    /* ── WISHLIST ── */
+    document.getElementById('pdWish').addEventListener('click', function() {
+      const wished = this.classList.toggle('wished');
+      const path = this.querySelector('path');
+      path.setAttribute('fill', wished ? '#e74c3c' : 'none');
+      path.setAttribute('stroke', wished ? '#e74c3c' : 'currentColor');
+      showToast(wished ? '❤️ Added to wishlist' : 'Removed from wishlist');
+    });
+
+    /* ── ZOOM LIGHTBOX ── */
+    const zoomBackdrop = $('#zoomBackdrop');
+    const zoomImg = $('#zoomImg');
+    document.getElementById('mainImgWrap').addEventListener('click', () => {
+      zoomImg.src = product.imgs[currentImgIdx];
+      zoomBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    document.getElementById('zoomClose').addEventListener('click', () => {
+      zoomBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    zoomBackdrop.addEventListener('click', e => {
+      if (e.target === zoomBackdrop) { zoomBackdrop.classList.remove('open'); document.body.style.overflow=''; }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { zoomBackdrop.classList.remove('open'); document.body.style.overflow=''; }
+    });
+
+    /* ── TABS ── */
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.pd-tab-btn');
+      if (!btn) return;
+      $$('.pd-tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      const tab = btn.dataset.tab;
+      $$('.pd-tab-panel').forEach(p => p.classList.remove('active'));
+      $(`[data-panel="${tab}"]`)?.classList.add('active');
+    });
+
+    /* ── SHARE BUTTON ── */
+    document.getElementById('pdShareBtn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: product.name, text: product.desc.slice(0,100), url: location.href });
+        } catch(_) {}
+      } else {
+        await navigator.clipboard.writeText(location.href).catch(()=>{});
+        showToast('🔗 Link copied to clipboard!');
+      }
+    });
+
+    /* ── SCROLL REVEAL ── */
+    const revealEls = $$('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+  }
+  });
+  </script>
+</body>
+</html>

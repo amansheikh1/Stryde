@@ -1,0 +1,398 @@
+{
+  "L001": {
+    "id": "L001",
+    "name": "Classic Penny Loafer",
+    "unitAmount": 740000,
+    "img": "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L002": {
+    "id": "L002",
+    "name": "Tassel Suede Loafer",
+    "unitAmount": 680000,
+    "img": "https://images.unsplash.com/photo-1762390644203-64889259f8f9?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L003": {
+    "id": "L003",
+    "name": "Horsebit Leather Loafer",
+    "unitAmount": 720000,
+    "img": "https://images.unsplash.com/photo-1615979474401-8a6a344de5bd?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L004": {
+    "id": "L004",
+    "name": "Velvet Evening Loafer",
+    "unitAmount": 770000,
+    "img": "https://images.unsplash.com/photo-1784822041007-a2083ecb1b37?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L005": {
+    "id": "L005",
+    "name": "Driving Moc Loafer",
+    "unitAmount": 710000,
+    "img": "https://images.unsplash.com/photo-1616243344308-04fb7e776cfe?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L006": {
+    "id": "L006",
+    "name": "Bit Loafer Cognac",
+    "unitAmount": 650000,
+    "img": "https://images.unsplash.com/photo-1676121270762-47c8d3a7b9d5?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L007": {
+    "id": "L007",
+    "name": "Slipper Loafer Burnish",
+    "unitAmount": 690000,
+    "img": "https://images.unsplash.com/photo-1761659760447-8d7eb5cd309a?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L008": {
+    "id": "L008",
+    "name": "Kiltie Fringe Loafer",
+    "unitAmount": 690000,
+    "img": "https://images.unsplash.com/photo-1603191659812-ee978eeeef76?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L009": {
+    "id": "L009",
+    "name": "Patent Formal Loafer",
+    "unitAmount": 650000,
+    "img": "https://images.unsplash.com/photo-1631984564919-1f6c8f4e6a06?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "L010": {
+    "id": "L010",
+    "name": "Woven Leather Loafer",
+    "unitAmount": 740000,
+    "img": "https://images.unsplash.com/photo-1784822041003-504771076494?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B002": {
+    "id": "B002",
+    "name": "Brogue Wingtip Boot",
+    "unitAmount": 860000,
+    "img": "https://images.unsplash.com/photo-1762339107598-c3bf3036559f?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B003": {
+    "id": "B003",
+    "name": "Moc Toe Heritage Boot",
+    "unitAmount": 820000,
+    "img": "https://images.unsplash.com/photo-1613673720017-56e42d90fee4?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B004": {
+    "id": "B004",
+    "name": "Suede Zip Ankle Boot",
+    "unitAmount": 810000,
+    "img": "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B005": {
+    "id": "B005",
+    "name": "Burnished Cap Toe Boot",
+    "unitAmount": 820000,
+    "img": "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B006": {
+    "id": "B006",
+    "name": "Leather Hiking Boot",
+    "unitAmount": 850000,
+    "img": "https://images.unsplash.com/photo-1542840410-3092f99611a3?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B007": {
+    "id": "B007",
+    "name": "Chukka Desert Boot",
+    "unitAmount": 740000,
+    "img": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B008": {
+    "id": "B008",
+    "name": "Service Boot Cognac",
+    "unitAmount": 880000,
+    "img": "https://images.unsplash.com/photo-1602407294553-6ac9170b3ed0?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "CH001": {
+    "id": "CH001",
+    "name": "Classic Chelsea Boot",
+    "unitAmount": 850000,
+    "img": "https://images.unsplash.com/photo-1777987601677-3059be0e1388?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "CH002": {
+    "id": "CH002",
+    "name": "Suede Chelsea Boot",
+    "unitAmount": 820000,
+    "img": "https://images.unsplash.com/photo-1773425159034-14ae688135db?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "O001": {
+    "id": "O001",
+    "name": "Cap-Toe Oxford",
+    "unitAmount": 880000,
+    "img": "https://images.unsplash.com/photo-1525441451246-3970221d4cbf?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "M001": {
+    "id": "M001",
+    "name": "Double Monk Strap",
+    "unitAmount": 820000,
+    "img": "https://images.unsplash.com/photo-1765099271862-29aa1629f2a8?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  },
+  "B001": {
+    "id": "B001",
+    "name": "Lace-up Combat Boot",
+    "unitAmount": 920000,
+    "img": "https://images.unsplash.com/photo-1769203905757-5aaf2dcba5fa?w=600&auto=format&fit=crop&q=70",
+    "sizes": [
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "12"
+    ]
+  }
+}

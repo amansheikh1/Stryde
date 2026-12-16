@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>Checkout — STRYDE</title><link rel="stylesheet" href="checkout.css"><script src="checkout.js" defer></script></head>
+<body>
+<header class="header"><a class="wordmark" href="index.html" aria-label="STRYDE home">STRYDE<span>CRAFTED FOR THE JOURNEY</span></a><span class="header-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 018 0v4"/></svg>Checkout</span></header>
+<main id="main">
+<a href="index.html" class="back-link">← Continue shopping</a>
+<div class="intro"><p class="eyebrow">THE FINAL STEP TO YOUR NEXT PAIR</p><h1>A good journey starts here.</h1><p>A few details, and your next pair is one step closer.</p></div>
+<div id="notice" class="notice" role="status" hidden></div>
+<div id="error" class="error" role="alert" tabindex="-1" hidden></div>
+<div id="empty" class="empty card" hidden><h2>Your next journey is waiting.</h2><p>Your bag is empty. Find a pair you love, then come back to checkout.</p><a class="primary inline" href="index.html">Explore the collection →</a></div>
+<div id="checkoutLayout" class="layout">
+<div>
+<nav aria-label="Checkout progress"><ol class="steps"><li id="step1" aria-current="step"><span>01</span> Your details</li><li id="step2"><span>02</span> Payment & review</li><li id="step3"><span>03</span> Confirmation</li></ol></nav>
+<form id="checkoutForm">
+<section id="detailsPanel">
+<div class="card"><div class="section-title"><span class="section-number">01</span><div><h2>Contact information</h2><p>So we can reach you about your order.</p></div><span class="small-tag">GUEST CHECKOUT</span></div>
+<div class="fields">
+<label class="full">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></label>
+<label>First name<input name="firstName" autocomplete="given-name" placeholder="First name" maxlength="60" required></label>
+<label>Last name<input name="lastName" autocomplete="family-name" placeholder="Last name" maxlength="60" required></label>
+<label class="full">Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+92 300 1234567" minlength="7" maxlength="30" required><span class="hint">Include your country code for delivery updates.</span></label>
+</div></div>
+<div class="card"><div class="section-title"><span class="section-number">02</span><div><h2>Delivery address</h2><p>Where should your new pair take its first step?</p></div></div>
+<div class="fields">
+<label class="full">Country / region<select name="country" id="country" autocomplete="country" required><option value="PK">Pakistan</option></select></label>
+<label class="full">Street address<input name="address" autocomplete="address-line1" placeholder="House number and street name" minlength="5" maxlength="200" required></label>
+<label class="full">Apartment, suite, etc. <span class="optional">(optional)</span><input name="apartment" autocomplete="address-line2" placeholder="Apartment, floor, building" maxlength="100"></label>
+<label>City<input name="city" autocomplete="address-level2" placeholder="City" minlength="2" maxlength="100" required></label>
+<label>Province / state<input name="region" autocomplete="address-level1" placeholder="Province or state" minlength="2" maxlength="100" required></label>
+<label>Postal code<input name="postalCode" id="postalCode" autocomplete="postal-code" placeholder="Postal code" minlength="3" maxlength="20" required></label>
+<label class="full">Delivery instructions <span class="optional">(optional)</span><textarea name="notes" rows="2" placeholder="A landmark or anything your courier should know" maxlength="500"></textarea></label>
+</div></div>
+<div class="card delivery-card"><span class="delivery-icon">↗</span><div><h3>Standard delivery</h3><p id="deliveryDescription">Delivered to your address.</p></div><strong id="deliveryPrice">—</strong></div>
+<button class="primary" type="button" id="continueButton" disabled>Continue to payment <span>→</span></button>
+<p class="subtle center">Review everything before placing your order.</p>
+</section>
+<section id="paymentPanel" hidden>
+<div class="card"><div class="section-title"><span class="section-number">01</span><div><h2>Your details</h2><p>Check your contact and delivery information.</p></div><button class="text-button" type="button" id="editDetails">Edit</button></div><div id="addressReview" class="address-review"></div></div>
+<div class="card"><div class="section-title"><span class="section-number">02</span><div><h2>Debit & credit card payment</h2><p>Visa and Mastercard, processed securely.</p></div></div>
+<label class="payment-choice" id="cardChoice"><input type="radio" name="payment" value="card" checked><span class="payment-copy"><strong>Debit / credit card</strong><small>Pay with a local or international debit / credit card.</small></span><span class="method-icon">VISA<br>Mastercard</span></label>
+<div id="cardInfo" class="payment-info"><span class="gateway-word">Safepay</span><p>You’ll continue to Safepay’s secure payment page to enter your card and billing details. Your card number is never stored by STRYDE.</p><p id="cardAvailability"></p></div>
+</div>
+<div class="card review-card"><h2>One last check</h2><p>Your order summary includes delivery and any applicable tax. International import duties, if charged by your country, are not included.</p><label class="checkbox"><input type="checkbox" id="confirmed"><span>I confirm that my contact and delivery details are correct.</span></label></div>
+<button class="primary" type="submit" id="placeOrder" disabled>Continue to secure payment <span>→</span></button>
+<button class="text-button return-details" type="button" id="backToDetails">← Back to your details</button>
+</section>
+</form>
+</div>
+<aside class="summary card" aria-label="Order summary"><div class="summary-heading"><h2>Your bag</h2><span id="itemCount" class="pill">0 items</span></div><div id="summaryItems"></div><div class="totals"><div><span>Subtotal</span><span id="subtotal">—</span></div><div><span>Delivery</span><span id="shipping">—</span></div><div><span>Tax</span><span id="tax">—</span></div><div class="grand-total"><span>Total <small>PKR</small></span><strong id="total">—</strong></div></div><p class="summary-note">Thoughtfully crafted. Ready for wherever life takes you.</p><div class="summary-footer"><span>Secure card processing</span><span>Powered by <b>Safepay</b></span></div></aside>
+</div>
+<section id="confirmation" class="confirmation card" hidden tabindex="-1"><span class="success-icon">✓</span><p class="eyebrow" id="confirmationEyebrow">THANK YOU FOR CHOOSING STRYDE</p><h1 id="confirmationTitle">Your order is confirmed.</h1><p id="confirmationMessage"></p><div id="receipt"></div><div class="confirmation-actions"><button type="button" class="secondary" id="printReceipt">Print order details</button><a class="primary inline" href="index.html">Continue shopping →</a></div></section>
+</main>
+<footer><a class="wordmark footer-logo" href="index.html">STRYDE</a><p>Premium leather. Considered design.</p><span>© <span id="year"></span> STRYDE</span></footer>
+</body></html>
